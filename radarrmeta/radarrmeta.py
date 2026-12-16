@@ -12,7 +12,7 @@ from redbot.core import app_commands, commands
 log = logging.getLogger("red.servarr.radarrmeta")
 
 
-__version__ = "1.3.4"
+__version__ = "1.3.5"
 
 HEADERS = {"User-Agent": f"radarrmeta-cog/{__version__}"}
 RADARR_META_APIKEY = os.getenv("RADARR_META_API_KEY")
@@ -43,7 +43,7 @@ class InvalidURL(Exception):
 
 
 async def refresh_movies(ids: List[int]):
-    timeout = aiohttp.ClientTimeout(total=20)
+    timeout = aiohttp.ClientTimeout(total=30)
     async with aiohttp.ClientSession(headers=HEADERS, timeout=timeout) as session:
         async with session.post(
                 f"{RADARR_META_BASE}/movie/bulk/refresh",
@@ -54,7 +54,7 @@ async def refresh_movies(ids: List[int]):
 
 
 async def refresh_collections(ids: List[int]):
-    timeout = aiohttp.ClientTimeout(total=20)
+    timeout = aiohttp.ClientTimeout(total=30)
     async with aiohttp.ClientSession(headers=HEADERS, timeout=timeout) as session:
         async with session.post(
                 f"{RADARR_META_BASE}/movie/collection/bulk/refresh",
@@ -64,20 +64,20 @@ async def refresh_collections(ids: List[int]):
             return resp.status
 
 async def refresh_artist(mbid: str):
-    timeout = aiohttp.ClientTimeout(total=20)
+    timeout = aiohttp.ClientTimeout(total=30)
     async with aiohttp.ClientSession(headers=HEADERS, timeout=timeout) as session:
         async with session.post(f"{LIDARR_META_BASE}/artist/{mbid}/refresh") as resp:
             return resp.status
 
 
 async def refresh_album(mbid: str):
-    timeout = aiohttp.ClientTimeout(total=20)
+    timeout = aiohttp.ClientTimeout(total=30)
     async with aiohttp.ClientSession(headers=HEADERS, timeout=timeout) as session:
         async with session.post(f"{LIDARR_META_BASE}/album/{mbid}/refresh") as resp:
             return resp.status
-        
+
 async def refresh_xxx_sites(ids: List[int]):
-    timeout = aiohttp.ClientTimeout(total=20)
+    timeout = aiohttp.ClientTimeout(total=30)
     async with aiohttp.ClientSession(headers=HEADERS, timeout=timeout) as session:
         async with session.post(
                 f"{WHISPARR_META_BASE}/site/bulk/refresh",
@@ -87,7 +87,7 @@ async def refresh_xxx_sites(ids: List[int]):
             return resp.status
 
 async def refresh_xxx_scenes(ids: List[int]):
-    timeout = aiohttp.ClientTimeout(total=20)
+    timeout = aiohttp.ClientTimeout(total=30)
     async with aiohttp.ClientSession(headers=HEADERS, timeout=timeout) as session:
         async with session.post(
                 f"{WHISPARR_META_BASE}/scene/bulk/refresh",
@@ -95,9 +95,9 @@ async def refresh_xxx_scenes(ids: List[int]):
                 headers={"apikey": WHISPARR_META_APIKEY, **HEADERS}
         ) as resp:
             return resp.status
-        
+
 async def refresh_xxx_movies(ids: List[int]):
-    timeout = aiohttp.ClientTimeout(total=20)
+    timeout = aiohttp.ClientTimeout(total=30)
     async with aiohttp.ClientSession(headers=HEADERS, timeout=timeout) as session:
         async with session.post(
                 f"{WHISPARR_META_BASE}/movie/bulk/refresh",
@@ -107,7 +107,7 @@ async def refresh_xxx_movies(ids: List[int]):
             return resp.status
 
 async def refresh_xxx_sites_v3(ids: List[str]):
-    timeout = aiohttp.ClientTimeout(total=20)
+    timeout = aiohttp.ClientTimeout(total=30)
     async with aiohttp.ClientSession(headers=HEADERS, timeout=timeout) as session:
         async with session.post(
                 f"{WHISPARRV3_META_BASE}/site/bulk/refresh",
@@ -117,7 +117,7 @@ async def refresh_xxx_sites_v3(ids: List[str]):
             return resp.status
 
 async def refresh_xxx_scenes_v3(ids: List[str]):
-    timeout = aiohttp.ClientTimeout(total=20)
+    timeout = aiohttp.ClientTimeout(total=30)
     async with aiohttp.ClientSession(headers=HEADERS, timeout=timeout) as session:
         async with session.post(
                 f"{WHISPARRV3_META_BASE}/scene/bulk/refresh",
@@ -125,9 +125,9 @@ async def refresh_xxx_scenes_v3(ids: List[str]):
                 headers={"apikey": WHISPARRV3_META_APIKEY, **HEADERS}
         ) as resp:
             return resp.status
-        
+
 async def refresh_xxx_movies_v3(ids: List[str]):
-    timeout = aiohttp.ClientTimeout(total=20)
+    timeout = aiohttp.ClientTimeout(total=30)
     async with aiohttp.ClientSession(headers=HEADERS, timeout=timeout) as session:
         async with session.post(
                 f"{WHISPARRV3_META_BASE}/movie/bulk/refresh",
@@ -498,7 +498,7 @@ class RadarrMeta(commands.Cog):
 
     async def _get_url_content(self, url: str):
         try:
-            timeout = aiohttp.ClientTimeout(total=20)
+            timeout = aiohttp.ClientTimeout(total=30)
             async with aiohttp.ClientSession(headers=self._headers, timeout=timeout) as session:
                 async with session.get(url) as resp:
                     text = await resp.text()
